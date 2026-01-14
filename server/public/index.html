@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Asset Manager</div>
+        <nav>
+            <button onclick="showSection('projects')">Projects</button>
+            <button onclick="showSection('assets')">Assets</button>
+            <button onclick="showSection('reports')">Reports (View)</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="active-section">
+            <div class="toolbar">
+                <h2>Active Projects</h2>
+                <button class="btn-primary" onclick="openCreateProject()">+ New Project</button>
+            </div>
+            <table id="projectTable">
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Client</th>
+                        <th>Software</th>
+                        <th>Start Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Injected via JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ASSETS SECTION -->
+        <section id="assets" style="display:none;">
+            <div class="toolbar">
+                <h2>Asset Library</h2>
+                <button class="btn-primary" onclick="openCreateAsset()">+ New Asset</button>
+            </div>
+            <table id="assetTable">
+                <thead>
+                    <tr>
+                        <th>Asset Name</th>
+                        <th>Project ID</th>
+                        <th>Type</th>
+                        <th>Polys</th>
+                        <th>Texture?</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Injected via JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- REPORTS SECTION -->
+        <section id="reports" style="display:none;">
+            <h2>Executive Summary (Database View)</h2>
+            <p>Data retrieved directly from SQL View `v_full_project_summary`</p>
+            <div id="reportGrid" class="report-grid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: New Project -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <h3 id="projectModalTitle">Create New Project</h3>
+            <form id="projectForm">
+                <input type="hidden" id="p_id"> <!-- Hidden ID -->
+                <label>Project Name</label>
+                <input type="text" id="p_name" required>
+                
+                <label>Description</label>
+                <textarea id="p_desc" rows="3" style="width:100%; background:#1a1b26; color:white; border:1px solid #444;"></textarea>
+
+                <label>Client</label>
+                <select id="p_client" required onchange="toggleOther(this, 'p_client_other')"></select>
+                <input type="text" id="p_client_other" placeholder="Enter new client name..." style="display:none; margin-top:5px; border-color:#7aa2f7;">
+
+                <label>Software</label>
+                <select id="p_software_select" onchange="toggleOther(this, 'p_software_other')">
+                    <option value="">Select Software...</option>
+                </select>
+                <input type="text" id="p_software_other" placeholder="Enter custom software..." style="display:none; margin-top:5px; border-color:#7aa2f7;">
+
+                <label>Start Date</label>
+                <input type="date" id="p_date" required>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="toggleModal('projectModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: New Asset -->
+    <div id="assetModal" class="modal">
+        <div class="modal-content">
+            <h3 id="assetModalTitle">Add New Asset</h3>
+            <form id="assetForm">
+                <input type="hidden" id="a_id"> <!-- Hidden ID -->
+                <label>Asset Name</label>
+                <input type="text" id="a_name" required>
+                
+                <label>Description</label>
+                <textarea id="a_desc" rows="2" style="width:100%; background:#1a1b26; color:white; border:1px solid #444;"></textarea>
+
+                <label>File Link (URL)</label>
+                <input type="url" id="a_url" placeholder="https://..." style="width:100%; background:#1a1b26; color:white; border:1px solid #444; padding:5px; border-radius:4px;">
+
+                <label>Project</label>
+                <select id="a_project_id" required></select>
+
+                <label>File Type</label>
+                <select id="a_type" onchange="toggleOther(this, 'a_type_other')">
+                    <!-- Populated by JS -->
+                </select>
+                <input type="text" id="a_type_other" placeholder="Enter custom type (e.g. STL)..." style="display:none; margin-top:5px; border-color:#7aa2f7;">
+
+                <label>Poly Count</label>
+                <input type="number" id="a_poly" value="0">
+
+                <label>
+                    <input type="checkbox" id="a_texture"> Is Texture Only?
+                </label>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="toggleModal('assetModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Description View -->
+    <div id="descModal" class="modal">
+        <div class="modal-content">
+            <h3 id="descTitle">Details</h3>
+            <p id="descText" style="margin-top:1rem; line-height:1.5;"></p>
+            <div class="modal-actions">
+                <button type="button" onclick="toggleModal('descModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
